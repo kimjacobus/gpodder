@@ -1,0 +1,14 @@
+[Unit]
+Description=goPodder (gPodder sync server for AntennaPod)
+After=network.target
+
+[Service]
+Type=simple
+User=rica
+WorkingDirectory=/home/rica/gpodder
+ExecStart=/home/rica/gpodder/gopodder serve --listen-address 127.0.0.1:3014 --db-path /home/rica/gpodder/data/gopodder.db
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
